@@ -79,7 +79,21 @@
 
 当前插件按 BepInEx 5 Mono x64 插件方式安装。你需要先让 `SimplePlanes 2` 游戏目录具备可用的 BepInEx 5 环境。
 
-如果你已有 BepInEx 5 Mono x64 环境，只需要把插件 DLL 放到：
+普通测试者请在 GitHub Releases 下载最新版：
+
+https://github.com/hahaha8459812/simpleplanes2-minimap-plugin/releases
+
+发布包不包含 BepInEx。本插件只提供 `SimplePlanes2Minimap.dll` 和安装目录结构；如果你还没有安装 BepInEx，请先安装 `BepInEx 5 Mono x64`。
+
+下载 `SimplePlanes2Minimap-Release.zip` 后：
+
+1. 关闭 `SimplePlanes 2`。
+2. 解压压缩包。
+3. 把压缩包里的内容放入 `SimplePlanes 2` 游戏根目录，也就是 `SimplePlanes 2.exe` 所在目录。
+4. 启动游戏并进入飞行场景。
+5. 小地图默认显示在右上角，可按 `F9` 开关。
+
+如果你只下载了 `SimplePlanes2Minimap.dll`，或者你想手动安装，只需要把插件 DLL 放到：
 
 ```text
 SimplePlanes 2\
@@ -94,15 +108,6 @@ SimplePlanes 2\
 ```text
 E:\Game\steam\steamapps\common\SimplePlanes 2\BepInEx\plugins\SimplePlanes2Minimap\SimplePlanes2Minimap.dll
 ```
-
-安装步骤：
-
-1. 关闭 `SimplePlanes 2`。
-2. 确认游戏目录已安装 `BepInEx 5 Mono x64`。
-3. 创建目录 `BepInEx\plugins\SimplePlanes2Minimap`。
-4. 把 `SimplePlanes2Minimap.dll` 放入该目录。
-5. 启动游戏并进入飞行场景。
-6. 小地图默认显示在右上角，可按 `F9` 开关。
 
 插件配置文件会在首次启动后自动生成：
 

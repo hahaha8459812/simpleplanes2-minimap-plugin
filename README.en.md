@@ -79,7 +79,21 @@ This is an in-game minimap and large-map plugin for `SimplePlanes 2`. It uses Be
 
 This plugin is installed as a BepInEx 5 Mono x64 plugin. Your `SimplePlanes 2` game directory must already have a working BepInEx 5 setup.
 
-If BepInEx 5 Mono x64 is already installed, place the plugin DLL here:
+Download the latest version from GitHub Releases:
+
+https://github.com/hahaha8459812/simpleplanes2-minimap-plugin/releases
+
+The release package does not include BepInEx. It only provides `SimplePlanes2Minimap.dll` and the plugin folder structure. If BepInEx is not installed yet, install `BepInEx 5 Mono x64` first.
+
+After downloading `SimplePlanes2Minimap-Release.zip`:
+
+1. Close `SimplePlanes 2`.
+2. Extract the zip.
+3. Place all extracted contents into the game root, the folder containing `SimplePlanes 2.exe`.
+4. Start the game and enter the flight scene.
+5. The minimap appears in the top-right corner by default. Press `F9` to toggle it.
+
+If you only downloaded `SimplePlanes2Minimap.dll`, or if you want to install manually, place the plugin DLL here:
 
 ```text
 SimplePlanes 2\
@@ -94,15 +108,6 @@ Example full path:
 ```text
 E:\Game\steam\steamapps\common\SimplePlanes 2\BepInEx\plugins\SimplePlanes2Minimap\SimplePlanes2Minimap.dll
 ```
-
-Install steps:
-
-1. Close `SimplePlanes 2`.
-2. Make sure `BepInEx 5 Mono x64` is installed in the game directory.
-3. Create `BepInEx\plugins\SimplePlanes2Minimap`.
-4. Copy `SimplePlanes2Minimap.dll` into that folder.
-5. Start the game and enter the flight scene.
-6. The minimap appears in the top-right corner by default. Press `F9` to toggle it.
 
 The plugin config file is created automatically after the first launch:
 

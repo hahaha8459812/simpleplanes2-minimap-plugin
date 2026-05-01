@@ -6,7 +6,15 @@ I made a minimap / large map plugin for SimplePlanes 2. It adds an in-game navig
 
 It also supports both Chinese and English UI.
 
-Source code and build instructions:
+Download:
+
+https://github.com/hahaha8459812/simpleplanes2-minimap-plugin/releases
+
+Direct release package:
+
+https://github.com/hahaha8459812/simpleplanes2-minimap-plugin/releases/download/v0.1.0/SimplePlanes2Minimap-Release.zip
+
+Source code:
 
 https://github.com/hahaha8459812/simpleplanes2-minimap-plugin
 
@@ -37,21 +45,20 @@ https://raw.githubusercontent.com/hahaha8459812/simpleplanes2-minimap-plugin/mai
 
 This plugin uses BepInEx 5 Mono x64.
 
-At the moment, the repository provides the plugin source code and build script. If you already have a working BepInEx 5 setup for SimplePlanes 2, install it like this:
+The release package does not include BepInEx. You need a working BepInEx 5 Mono x64 setup for SimplePlanes 2 first.
 
 1. Close SimplePlanes 2.
 2. Make sure BepInEx 5 Mono x64 is installed in your SimplePlanes 2 game folder.
-3. Create this folder if it does not already exist:
+3. Download SimplePlanes2Minimap-Release.zip.
+4. Extract the zip.
+5. Copy the extracted contents into your SimplePlanes 2 game root, the folder containing SimplePlanes 2.exe.
+6. Start the game and enter the flight scene.
+7. The minimap should appear in the top-right corner by default.
+8. Press F9 to toggle the minimap.
 
-   BepInEx\plugins\SimplePlanes2Minimap
+Manual DLL path:
 
-4. Copy SimplePlanes2Minimap.dll into that folder:
-
-   BepInEx\plugins\SimplePlanes2Minimap\SimplePlanes2Minimap.dll
-
-5. Start the game and enter the flight scene.
-6. The minimap should appear in the top-right corner by default.
-7. Press F9 to toggle the minimap.
+BepInEx\plugins\SimplePlanes2Minimap\SimplePlanes2Minimap.dll
 
 The config file is generated here after the first launch:
 
