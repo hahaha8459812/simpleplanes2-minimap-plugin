@@ -1,0 +1,16 @@
+# build outputs
+artifacts/
+release/
+.ci-deps/
+
+# local research and temporary dumps
+tmp/
+
+# local runtime logs
+*.log
+
+# editor files
+.vs/
+.vscode/
+*.user
+*.suo
