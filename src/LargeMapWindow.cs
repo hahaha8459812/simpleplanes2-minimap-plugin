@@ -10,9 +10,9 @@ namespace SimplePlanes2Minimap
     {
         private const int WindowId = 620205;
         private const float HeaderHeight = 32f;
-        private const float FooterHeight = 28f;
-        private const float SidebarWidth = 170f;
-        private const float MinimumWindowWidth = 520f;
+        private const float FooterHeight = 48f;
+        private const float SidebarWidth = 190f;
+        private const float MinimumWindowWidth = 560f;
         private const float MinimumWindowHeight = 360f;
         private const float ResizeGripSize = 18f;
         private const float MinimumZoom = 0.05f;
@@ -364,58 +364,109 @@ namespace SimplePlanes2Minimap
             SetConfigValue(_showHarborSubmarines, GUI.Toggle(new Rect(sidebarRect.x + 18f, rowY, sidebarRect.width - 26f, 22f), _showHarborSubmarines.Value, Translate("Submarine", "海港潜艇"), GetToggleStyle()));
             rowY += 34f;
 
-            GUI.Label(new Rect(sidebarRect.x + 8f, rowY, 86f, 22f), Translate("Render scale", "渲染倍率") + " " + FormatNumber(GetClampedRenderScale()), GetSmallLabelStyle());
-            if (GUI.Button(new Rect(sidebarRect.x + 94f, rowY, 28f, 22f), "-", GetButtonStyle()))
-            {
-                SetFloatConfigValue(_renderScale, Mathf.Clamp(_renderScale.Value - 0.25f, MinimumRenderScale, MaximumRenderScale));
-            }
-
-            if (GUI.Button(new Rect(sidebarRect.x + 126f, rowY, 28f, 22f), "+", GetButtonStyle()))
-            {
-                SetFloatConfigValue(_renderScale, Mathf.Clamp(_renderScale.Value + 0.25f, MinimumRenderScale, MaximumRenderScale));
-            }
-
+            DrawSidebarStepperRow(
+                sidebarRect,
+                rowY,
+                Translate("Render scale", "渲染倍率") + " " + FormatNumber(GetClampedRenderScale()),
+                DecreaseRenderScale,
+                IncreaseRenderScale);
             rowY += 34f;
-            GUI.Label(new Rect(sidebarRect.x + 8f, rowY, 86f, 22f), Translate("Rotation", "旋转") + " " + FormatNumber(GetClampedRotationDegrees()), GetSmallLabelStyle());
-            if (GUI.Button(new Rect(sidebarRect.x + 94f, rowY, 28f, 22f), "<", GetButtonStyle()))
-            {
-                SetFloatConfigValue(_rotationDegrees, NormalizeDegrees(_rotationDegrees.Value - 15f));
-            }
 
-            if (GUI.Button(new Rect(sidebarRect.x + 126f, rowY, 28f, 22f), ">", GetButtonStyle()))
-            {
-                SetFloatConfigValue(_rotationDegrees, NormalizeDegrees(_rotationDegrees.Value + 15f));
-            }
-
+            DrawSidebarStepperRow(
+                sidebarRect,
+                rowY,
+                Translate("Rotation", "旋转") + " " + FormatNumber(GetClampedRotationDegrees()),
+                RotateCounterclockwise,
+                RotateClockwise);
             rowY += 34f;
-            GUI.Label(new Rect(sidebarRect.x + 8f, rowY, 86f, 22f), Translate("Icon refresh", "图标刷新") + " " + FormatNumber(_iconRefreshIntervalSeconds.Value), GetSmallLabelStyle());
-            if (GUI.Button(new Rect(sidebarRect.x + 94f, rowY, 28f, 22f), "-", GetButtonStyle()))
-            {
-                SetFloatConfigValue(_iconRefreshIntervalSeconds, Mathf.Clamp(_iconRefreshIntervalSeconds.Value - GetIconRefreshStep(), MinimumIconRefreshIntervalSeconds, MaximumIconRefreshIntervalSeconds));
-            }
 
-            if (GUI.Button(new Rect(sidebarRect.x + 126f, rowY, 28f, 22f), "+", GetButtonStyle()))
-            {
-                SetFloatConfigValue(_iconRefreshIntervalSeconds, Mathf.Clamp(_iconRefreshIntervalSeconds.Value + GetIconRefreshStep(), MinimumIconRefreshIntervalSeconds, MaximumIconRefreshIntervalSeconds));
-            }
-
+            DrawSidebarStepperRow(
+                sidebarRect,
+                rowY,
+                Translate("Icon refresh", "图标刷新") + " " + FormatNumber(_iconRefreshIntervalSeconds.Value),
+                DecreaseIconRefreshInterval,
+                IncreaseIconRefreshInterval);
             rowY += 34f;
             DrawRouteSection(sidebarRect, rowY);
+        }
+
+        private void DrawSidebarStepperRow(Rect sidebarRect, float rowY, string label, Action decrease, Action increase)
+        {
+            const float buttonWidth = 28f;
+            const float buttonGap = 4f;
+            float rightPadding = 8f;
+            float decreaseButtonX = sidebarRect.xMax - rightPadding - buttonWidth * 2f - buttonGap;
+            float increaseButtonX = sidebarRect.xMax - rightPadding - buttonWidth;
+            float labelWidth = Mathf.Max(40f, decreaseButtonX - sidebarRect.x - 12f);
+
+            GUI.Label(new Rect(sidebarRect.x + 8f, rowY, labelWidth, 22f), label, GetSmallLabelStyle());
+            if (GUI.Button(new Rect(decreaseButtonX, rowY, buttonWidth, 22f), "-", GetButtonStyle()))
+            {
+                decrease();
+            }
+
+            if (GUI.Button(new Rect(increaseButtonX, rowY, buttonWidth, 22f), "+", GetButtonStyle()))
+            {
+                increase();
+            }
+        }
+
+        private void DecreaseRenderScale()
+        {
+            SetFloatConfigValue(_renderScale, Mathf.Clamp(_renderScale.Value - 0.25f, MinimumRenderScale, MaximumRenderScale));
+        }
+
+        private void IncreaseRenderScale()
+        {
+            SetFloatConfigValue(_renderScale, Mathf.Clamp(_renderScale.Value + 0.25f, MinimumRenderScale, MaximumRenderScale));
+        }
+
+        private void RotateCounterclockwise()
+        {
+            SetFloatConfigValue(_rotationDegrees, NormalizeDegrees(_rotationDegrees.Value - 15f));
+        }
+
+        private void RotateClockwise()
+        {
+            SetFloatConfigValue(_rotationDegrees, NormalizeDegrees(_rotationDegrees.Value + 15f));
+        }
+
+        private void DecreaseIconRefreshInterval()
+        {
+            SetFloatConfigValue(
+                _iconRefreshIntervalSeconds,
+                Mathf.Clamp(
+                    _iconRefreshIntervalSeconds.Value - GetIconRefreshStep(),
+                    MinimumIconRefreshIntervalSeconds,
+                    MaximumIconRefreshIntervalSeconds));
+        }
+
+        private void IncreaseIconRefreshInterval()
+        {
+            SetFloatConfigValue(
+                _iconRefreshIntervalSeconds,
+                Mathf.Clamp(
+                    _iconRefreshIntervalSeconds.Value + GetIconRefreshStep(),
+                    MinimumIconRefreshIntervalSeconds,
+                    MaximumIconRefreshIntervalSeconds));
         }
 
         private void DrawFooter(Rect footerRect)
         {
             DrawRect(footerRect, new Color(0.08f, 0.16f, 0.26f, 0.78f));
             GUI.Label(
-                new Rect(footerRect.x + 8f, footerRect.y + 4f, footerRect.width - 16f, footerRect.height - 8f),
+                new Rect(footerRect.x + 8f, footerRect.y + 4f, footerRect.width - 16f, 18f),
                 string.Format(
-                    "Zoom {0:0.##}  Scale {1:0.##}  Render {2}  X:{3:0} Z:{4:0}  {5}",
+                    "Zoom {0:0.##}  Scale {1:0.##}  Render {2}  X:{3:0} Z:{4:0}",
                     _zoom,
                     GetClampedRenderScale(),
                     _renderCount,
                     _centerPosition.x,
-                    _centerPosition.z,
-                    FormatRouteDistanceSummary()),
+                    _centerPosition.z),
+                GetSmallLabelStyle());
+            GUI.Label(
+                new Rect(footerRect.x + 8f, footerRect.y + 24f, footerRect.width - 16f, 18f),
+                FormatRouteDistanceSummary(),
                 GetSmallLabelStyle());
         }
 
@@ -771,32 +822,38 @@ namespace SimplePlanes2Minimap
 
         private void DrawRouteSection(Rect sidebarRect, float rowY)
         {
+            const float buttonGap = 6f;
+            float buttonWidth = Mathf.Floor((sidebarRect.width - 16f - buttonGap * 2f) / 3f);
+            float buttonX = sidebarRect.x + 8f;
+
             GUI.Label(new Rect(sidebarRect.x + 8f, rowY, sidebarRect.width - 16f, 20f), Translate("Route", "路径"), GetSmallLabelStyle());
             rowY += 22f;
 
-            if (GUI.Button(new Rect(sidebarRect.x + 8f, rowY, 68f, 22f), _isRouteEditMode ? Translate("Editing", "编辑中") : Translate("Edit", "编辑"), GetButtonStyle()))
+            if (GUI.Button(new Rect(buttonX, rowY, buttonWidth, 22f), _isRouteEditMode ? Translate("Editing", "编辑中") : Translate("Edit", "编辑"), GetButtonStyle()))
             {
                 _isRouteEditMode = !_isRouteEditMode;
             }
 
-            if (GUI.Button(new Rect(sidebarRect.x + 82f, rowY, 34f, 22f), Translate("Undo", "撤销"), GetButtonStyle()) && _routePlanner != null)
+            buttonX += buttonWidth + buttonGap;
+            if (GUI.Button(new Rect(buttonX, rowY, buttonWidth, 22f), Translate("Undo", "撤销"), GetButtonStyle()) && _routePlanner != null)
             {
                 _routePlanner.RemoveLastWaypoint();
             }
 
-            if (GUI.Button(new Rect(sidebarRect.x + 122f, rowY, 34f, 22f), Translate("Clear", "清空"), GetButtonStyle()) && _routePlanner != null)
+            buttonX += buttonWidth + buttonGap;
+            if (GUI.Button(new Rect(buttonX, rowY, buttonWidth, 22f), Translate("Clear", "清空"), GetButtonStyle()) && _routePlanner != null)
             {
                 _routePlanner.Clear();
             }
 
             rowY += 26f;
             DrawRect(new Rect(sidebarRect.x + 8f, rowY + 4f, 18f, 14f), GetRouteLineColor());
-            if (GUI.Button(new Rect(sidebarRect.x + 32f, rowY, 70f, 22f), Translate("Color", "颜色"), GetButtonStyle()))
+            if (GUI.Button(new Rect(sidebarRect.x + 32f, rowY, 86f, 22f), Translate("Color", "颜色"), GetButtonStyle()))
             {
                 SetConfigValue(_routeLineColorIndex, GetNextRouteLineColorIndex());
             }
 
-            GUI.Label(new Rect(sidebarRect.x + 108f, rowY + 2f, 48f, 18f), GetRouteWaypointCountText(), GetSmallLabelStyle());
+            GUI.Label(new Rect(sidebarRect.x + 124f, rowY + 2f, sidebarRect.width - 132f, 18f), GetRouteWaypointCountText(), GetSmallLabelStyle());
         }
 
         private void DrawRouteLine(Rect contentRect)

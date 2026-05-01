@@ -375,7 +375,7 @@ namespace SimplePlanes2Minimap
         private void DrawSettingsPage(Rect bodyRect)
         {
             Rect scrollViewRect = new Rect(bodyRect.x + 10f, bodyRect.y + 12f, bodyRect.width - 20f, bodyRect.height - 24f);
-            Rect settingsRect = new Rect(0f, 0f, Mathf.Max(280f, scrollViewRect.width - 18f), 820f);
+            Rect settingsRect = new Rect(0f, 0f, Mathf.Max(360f, scrollViewRect.width - 18f), 820f);
             float rowY = settingsRect.y;
 
             _settingsScrollPosition = GUI.BeginScrollView(scrollViewRect, _settingsScrollPosition, settingsRect);
@@ -486,8 +486,9 @@ namespace SimplePlanes2Minimap
 
         private float DrawMapRenderingHelp(Rect settingsRect, float rowY)
         {
-            Rect helpRect = new Rect(settingsRect.x + 12f, rowY, settingsRect.width - 24f, 96f);
-            GUIStyle helpStyle = GetSmallLabelStyle();
+            Rect helpRect = new Rect(settingsRect.x + 12f, rowY, settingsRect.width - 24f, IsChinese() ? 96f : 126f);
+            GUIStyle helpStyle = new GUIStyle(GetSmallLabelStyle());
+            helpStyle.wordWrap = true;
 
             DrawRect(helpRect, new Color(0.05f, 0.12f, 0.2f, 0.78f));
             GUI.Label(
@@ -566,9 +567,9 @@ namespace SimplePlanes2Minimap
 
         private void DrawEntityMarkerSettingRow(Rect settingsRect, float rowY, string label, ConfigEntry<bool> visibleEntry, ConfigEntry<string> colorEntry)
         {
-            Rect toggleRect = new Rect(settingsRect.x + 12f, rowY, 118f, 24f);
-            Rect swatchRect = new Rect(settingsRect.x + 136f, rowY + 3f, 28f, 18f);
-            Rect colorButtonRect = new Rect(settingsRect.x + 170f, rowY, 76f, 24f);
+            Rect colorButtonRect = new Rect(settingsRect.xMax - 88f, rowY, 76f, 24f);
+            Rect swatchRect = new Rect(colorButtonRect.x - 34f, rowY + 3f, 28f, 18f);
+            Rect toggleRect = new Rect(settingsRect.x + 12f, rowY, Mathf.Max(96f, swatchRect.x - settingsRect.x - 18f), 24f);
 
             SetConfigValue(visibleEntry, GUI.Toggle(toggleRect, visibleEntry.Value, label, GetToggleStyle()));
             DrawRect(swatchRect, GetMarkerColor(colorEntry));
@@ -580,18 +581,21 @@ namespace SimplePlanes2Minimap
 
         private void DrawTextureSizeSettingRow(Rect settingsRect, float rowY)
         {
-            GUI.Label(new Rect(settingsRect.x + 12f, rowY, 96f, 24f), Translate("Resolution", "分辨率") + " " + GetClampedTextureSize(_terrainMapTextureSize.Value), GetLabelStyle());
-            if (GUI.Button(new Rect(settingsRect.x + 112f, rowY, 54f, 24f), "256", GetButtonStyle()))
+            const float buttonWidth = 54f;
+            const float buttonGap = 6f;
+            float firstButtonX = settingsRect.xMax - 12f - buttonWidth * 3f - buttonGap * 2f;
+            GUI.Label(new Rect(settingsRect.x + 12f, rowY, Mathf.Max(96f, firstButtonX - settingsRect.x - 18f), 24f), Translate("Resolution", "分辨率") + " " + GetClampedTextureSize(_terrainMapTextureSize.Value), GetLabelStyle());
+            if (GUI.Button(new Rect(firstButtonX, rowY, buttonWidth, 24f), "256", GetButtonStyle()))
             {
                 SetConfigValue(_terrainMapTextureSize, 256);
             }
 
-            if (GUI.Button(new Rect(settingsRect.x + 172f, rowY, 54f, 24f), "512", GetButtonStyle()))
+            if (GUI.Button(new Rect(firstButtonX + buttonWidth + buttonGap, rowY, buttonWidth, 24f), "512", GetButtonStyle()))
             {
                 SetConfigValue(_terrainMapTextureSize, 512);
             }
 
-            if (GUI.Button(new Rect(settingsRect.x + 232f, rowY, 54f, 24f), "1024", GetButtonStyle()))
+            if (GUI.Button(new Rect(firstButtonX + (buttonWidth + buttonGap) * 2f, rowY, buttonWidth, 24f), "1024", GetButtonStyle()))
             {
                 SetConfigValue(_terrainMapTextureSize, 1024);
             }
@@ -1021,13 +1025,18 @@ namespace SimplePlanes2Minimap
 
         private void DrawNumericSettingRow(Rect settingsRect, float rowY, string label, float value, System.Action decrease, System.Action increase)
         {
-            GUI.Label(new Rect(settingsRect.x + 12f, rowY, 96f, 24f), label + " " + FormatNumericSettingValue(value), GetLabelStyle());
-            if (GUI.Button(new Rect(settingsRect.x + 112f, rowY, 34f, 24f), "-", GetButtonStyle()))
+            const float buttonWidth = 34f;
+            const float buttonGap = 6f;
+            float decreaseButtonX = settingsRect.xMax - 12f - buttonWidth * 2f - buttonGap;
+            float increaseButtonX = settingsRect.xMax - 12f - buttonWidth;
+
+            GUI.Label(new Rect(settingsRect.x + 12f, rowY, Mathf.Max(96f, decreaseButtonX - settingsRect.x - 18f), 24f), label + " " + FormatNumericSettingValue(value), GetLabelStyle());
+            if (GUI.Button(new Rect(decreaseButtonX, rowY, buttonWidth, 24f), "-", GetButtonStyle()))
             {
                 decrease();
             }
 
-            if (GUI.Button(new Rect(settingsRect.x + 152f, rowY, 34f, 24f), "+", GetButtonStyle()))
+            if (GUI.Button(new Rect(increaseButtonX, rowY, buttonWidth, 24f), "+", GetButtonStyle()))
             {
                 increase();
             }
