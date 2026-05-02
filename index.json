@@ -1,0 +1,10 @@
+{
+  "id": "simpleplanes2-minimap",
+  "name": "SimplePlanes 2 Minimap",
+  "version": "0.1.0",
+  "description": "Realtime minimap and large map plugin for SimplePlanes 2.",
+  "fileName": "SimplePlanes2Minimap-Release.zip",
+  "downloadUrl": "https://github.com/hahaha8459812/simpleplanes2-minimap-plugin/releases/download/v0.1.0/SimplePlanes2Minimap-Release.zip",
+  "repository": "https://github.com/hahaha8459812/simpleplanes2-minimap-plugin",
+  "entryDll": "BepInEx/plugins/SimplePlanes2Minimap/SimplePlanes2Minimap.dll"
+}

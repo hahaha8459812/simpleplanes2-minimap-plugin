@@ -1,0 +1,12 @@
+{
+  "id": "simpleplanes2-minimap",
+  "name": "SimplePlanes 2 Minimap",
+  "version": "0.1.0",
+  "description": "Realtime minimap and large map plugin for SimplePlanes 2.",
+  "fileName": "SimplePlanes2Minimap-Release.zip",
+  "entryDll": "BepInEx/plugins/SimplePlanes2Minimap/SimplePlanes2Minimap.dll",
+  "pluginDirectory": "BepInEx/plugins/SimplePlanes2Minimap",
+  "configFiles": [
+    "BepInEx/config/com.codex.simpleplanes2.minimap.cfg"
+  ]
+}
